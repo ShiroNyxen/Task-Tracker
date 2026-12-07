@@ -4,8 +4,7 @@ function formatDate(iso) {
   return new Date(iso).toLocaleDateString('ru-RU', {
     day: 'numeric',
     month: 'long',
-  }
- )
+  })
 }
 
 function TaskCard({ task, onToggle, onEdit, onDelete }) {
