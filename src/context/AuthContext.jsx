@@ -1,5 +1,5 @@
 import { createContext, useContext, useState, useEffect, useCallback, useMemo } from 'react'
-import { storage } from '../api/storage.js'
+import { storage, seedDemoData } from '../api/storage.js'
 
 const AuthContext = createContext(null)
 
@@ -7,6 +7,7 @@ export function AuthProvider({ children }) {
     const [user, setUser] = useState(null)
 
   useEffect(() => {
+    seedDemoData()
     const session = storage.getSession()
     if (session) setUser(session)
   }, [])
