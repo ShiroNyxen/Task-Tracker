@@ -9,30 +9,29 @@ function formatDate(iso) {
 
 function TaskCard({ task, onToggle, onEdit, onDelete }) {
   return (
-    <div className="task">
-      <div className="task__title">{task.title}</div>
-      {task.description && <div className="task_desc">{task.description}</div>}
+    <div className="py-4 border-b border-gray-100 last:border-0">
+      <div className="font-semibold text-gray-900 text-[15px] mb-1.5">{task.title}</div>
+      {task.description && <div className="text-gray-500 text-sm mb-1.5">{task.description}</div>}
       {task.done ? (
-        <div className="task__done-label">Выполнено</div>
+        <div className="text-gray-500 text-sm mb-1.5">Выполнено</div>
       ) : null}
-      <div className="task_date">{formatDate(task.createdAt)}</div>
-      <div className="task_actions">
+      <div className="text-gray-400 text-xs mb-2">{formatDate(task.createdAt)}</div>
+      <div className="flex items-center gap-2.5 text-sm text-gray-500">
         {!task.done && (
           <>
-            <label className="task_check">
+            <label className="flex items-center gap-1.5 cursor-pointer hover:text-gray-700">
               <input
                 type="checkbox"
                 checked={task.done}
                 onChange={() => onToggle(task.id)}
-              />
-              Выполнить
-            </label>
-            <span className="task_dot">·</span>
+                className="w-4 h-4 accent-blue-600 cursor-pointer rounded border-gray-300"/>Выполнить</label>
+
+            <span className="text-gray-300">·</span>
           </>
         )}
-        <button onClick={() => onEdit(task)}>Изменить</button>
-        <span className="task_dot">·</span>
-        <button onClick={() => onDelete(task.id)}>Удалить</button>
+        <button onClick={() => onEdit(task)} className="hover:text-blue-600 hover:underline">Изменить</button>
+        <span className="text-gray-300">·</span>
+        <button onClick={() => onDelete(task.id)} className="hover:text-red-500 hover:underline">Удалить</button>
       </div>
     </div>
   )

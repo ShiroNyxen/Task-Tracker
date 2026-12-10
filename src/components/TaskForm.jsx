@@ -20,7 +20,7 @@ export default function TaskForm({ initial = null, onSubmit, onCancel }) {
   )
 
   return (
-    <form onSubmit={handleSubmit} className="modal-form" noValidate>
+    <form onSubmit={handleSubmit} className="flex flex-col gap-4" noValidate>
       <Input
         id="task-title"
         label="Заголовок"
@@ -38,14 +38,11 @@ export default function TaskForm({ initial = null, onSubmit, onCancel }) {
         label="Описание"
         value={description}
         onChange={(e) => setDescription(e.target.value)}
-        placeholder="Добавьте детали (необязательно)"
-      />
-      <p className="modal-form_hint">*Обязательное поле</p>
+        placeholder="Добавьте детали (необязательно)"/>
 
-      <div className="modal-form_actions">
-        <button type="button" className="btn btn--secondary" onClick={onCancel}>
-          Отмена
-        </button>
+      <div className="flex justify-end gap-3 mt-2 pt-4 border-t border-gray-100">
+        <button type="button" className="px-5 py-2.5 text-sm font-medium text-gray-700 bg-white border border-gray-300 rounded-lg hover:bg-gray-50 transition-colors" onClick={onCancel}>Отмена</button>
+
         <Button type="submit">
           {initial ? 'Сохранить' : 'Создать задачу'}
         </Button>

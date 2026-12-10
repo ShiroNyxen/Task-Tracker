@@ -35,10 +35,10 @@ export default function RegisterPage() {
   )
 
   return (
-    <div className="auth">
-      <div className="auth_card">
-        <h1 className="auth_title">Регистрация</h1>
-        <p className="auth_subtitle">Создайте аккаунт, чтобы начать</p>
+    <div className="min-h-screen flex items-center justify-center p-6 bg-gray-50">
+      <div className="bg-white border border-gray-200 rounded-xl p-8 w-full max-w-md shadow-sm">
+        <h1 className="text-2xl font-bold text-center mb-2 text-gray-900">Регистрация</h1>
+        <p className="text-center text-gray-500 text-sm mb-6">Создайте аккаунт, чтобы начать</p>
         <form onSubmit={handleSubmit} noValidate>
           <Input
             id="reg-email"
@@ -67,11 +67,11 @@ export default function RegisterPage() {
             error={errors.confirm}
             placeholder="Повторите пароль"
           />
-          {errors.form && <div className="field_error" style={{ marginBottom: 15 }}>{errors.form}</div>}
+          {errors.form && <div className="text-red-500 text-sm mb-4">{errors.form}</div>}
           <Button type="submit" full>Зарегистрироваться</Button>
         </form>
-        <div className="auth__footer">
-          Уже есть аккаунт? <Link to="/login">Войти</Link>
+        <div className="text-center text-sm text-gray-500 mt-6">
+          Уже есть аккаунт? <Link to="/login" className="text-blue-600 font-semibold hover:underline">Войти</Link>
         </div>
       </div>
     </div>

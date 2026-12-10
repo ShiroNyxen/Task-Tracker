@@ -47,19 +47,19 @@ export default function DashboardPage() {
   }, [removeTask])
 
   return (
-    <>
+    <div className="min-h-screen bg-gray-50">
       <Header />
-      <main className="page">
-        <div className="page_top">
-          <h1 className="page_title">Мои задачи</h1>
+      <main className="max-w-[1200px] mx-auto px-6 py-8">
+        <div className="flex justify-between items-center mb-6">
+          <h1 className="text-2xl font-bold text-gray-900">Мои задачи</h1>
           <Button onClick={openCreateModal}>Новая задача</Button>
         </div>
 
-        <div className="columns">
-          <section className="column">
-            <h2 className="column_title">В работе</h2>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-5 mb-7">
+          <section className="bg-white border border-gray-200 rounded-xl p-5 shadow-sm">
+            <h2 className="text-lg font-bold text-gray-900 mb-4">В работе</h2>
             {activeTasks.length === 0 ? (
-              <div className="column_empty">Нет активных задач</div>
+              <div className="text-gray-400 text-sm py-2">Нет активных задач</div>
             ) : (
               activeTasks.map((task) =>(
                 <TaskCard
@@ -71,10 +71,10 @@ export default function DashboardPage() {
               ))
             )}
           </section>
-          <section className="column">
-            <h2 className="column_title">Выполнено</h2>
+          <section className="bg-white border border-gray-200 rounded-xl p-5 shadow-sm">
+            <h2 className="text-lg font-bold text-gray-900 mb-4">Выполнено</h2>
             {doneTasks.length === 0 ? (
-              <div className="column_empty">Пока нет выполненных задач</div>
+              <div className="text-gray-400 text-sm py-2">Пока нет выполненных задач</div>
             ) : (
               doneTasks.map((task) => (
                 <TaskCard
@@ -99,6 +99,6 @@ export default function DashboardPage() {
           onSubmit={handleSubmit} 
           onCancel={closeModal} />
       </Modal>
-    </>
+    </div>
   )
 }

@@ -32,10 +32,10 @@ export default function LoginPage() {
   )
 
   return (
-    <div className="auth">
-      <div className="auth_card">
-        <h1 className="auth_title">Вход</h1>
-        <p className="auth_subtitle">Войдите, чтобы управлять задачами</p>
+    <div className="min-h-screen flex items-center justify-center p-6 bg-gray-50">
+      <div className="bg-white border border-gray-200 rounded-xl p-8 w-full max-w-md shadow-sm">
+        <h1 className="text-2xl font-bold text-center mb-2 text-gray-900">Вход</h1>
+        <p className="text-center text-gray-500 text-sm mb-6">Войдите, чтобы управлять задачами</p>
         <form onSubmit={handleSubmit} noValidate>
           <Input
             id="login-email"
@@ -55,11 +55,11 @@ export default function LoginPage() {
             error={errors.password}
             placeholder="Ваш пароль"
           />
-          {errors.form && <div className="field_error" style={{ marginBottom: 15 }}>{errors.form}</div>}
+          {errors.form && <div className="text-red-500 text-sm mb-4">{errors.form}</div>}
           <Button type="submit" full>Войти</Button>
         </form>
-        <div className="auth_footer">
-          Нет аккаунта? <Link to="/register">Зарегистрироваться</Link>
+        <div className="text-center text-sm text-gray-500 mt-6">
+          Нет аккаунта? <Link to="/register" className="text-blue-600 font-semibold hover:underline">Зарегистрироваться</Link>
         </div>
       </div>
     </div>
