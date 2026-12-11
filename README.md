@@ -1,16 +1,26 @@
-# React + Vite
+Task Tracker
+Веб-приложение для учёта личных задач. 
+Frontend: React, Tailwind CSS, Vite, React Router
+В качестве хранилища данных используется «localStorage»
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+1. Для работы проекта на компьютере должен быть установлен:
+- Node.js (версия 18 и выше)
+- Пакетный менеджер npm
 
-Currently, two official plugins are available:
+2. Все команды необходимо выполнять из корневой папки проекта (там, где файл package.json):
+•	Установка всех необходимых зависимостей: npm install
+•	Запуск проекта в режиме разработки: npm run dev
+После запуска команды «npm run dev» в терминале появится локальный адрес. Откройте в браузере: http://localhost:5173
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+4. Все данные (пользователи и задачи) сохраняются в «localStorage» браузера. 
+При первом запуске приложения в системе автоматически создаются демонстрационные данные. 
+•	Логин (Email): demo@example.com
+•	Пароль: demo1234
 
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+5. Возможно выполнить следующие действия:
+•	Авторизоваться под тестовым аккаунтом или зарегистрировать нового пользователя
+•	Создать задачу: нажать кнопку «Новая задача», заполнить форму во всплывающем окне и сохранить.
+•	Редактировать задачу: нажать на кнопку изменения задачи, отредактировать данные и сохранить.
+•	Выполнить: отметить задачу галочкой «Выполнить» (статус изменится).
+•	Удалить: нажать кнопку удаления задачи (появится подтверждение действия).
+•	Выход: нажать кнопку «Выйти» в шапке сайта.
